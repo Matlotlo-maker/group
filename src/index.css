@@ -1,0 +1,322 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Professional Dark/Gritty Color Palette - Minimal Colors */
+    --background: 0 0% 100%;
+    --foreground: 220 15% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 15%;
+
+    /* Primary: Professional Emerald (single accent) */
+    --primary: 160 84% 39%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Cool Gray */
+    --secondary: 220 13% 95%;
+    --secondary-foreground: 220 15% 15%;
+
+    /* Muted: Neutral Gray */
+    --muted: 220 13% 95%;
+    --muted-foreground: 220 9% 46%;
+
+    /* Accent: Same as primary for consistency */
+    --accent: 160 84% 39%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive: Muted Red */
+    --destructive: 0 65% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders */
+    --border: 220 13% 88%;
+    --input: 220 13% 88%;
+    --ring: 160 84% 39%;
+
+    /* Charts - Monochromatic with single accent */
+    --chart-1: 160 84% 39%;
+    --chart-2: 220 15% 35%;
+    --chart-3: 220 15% 55%;
+    --chart-4: 220 15% 75%;
+    --chart-5: 160 60% 50%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 220 10% 92%;
+
+    --card: 220 18% 10%;
+    --card-foreground: 220 10% 92%;
+
+    --popover: 220 18% 10%;
+    --popover-foreground: 220 10% 92%;
+
+    --primary: 160 84% 39%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 15%;
+    --secondary-foreground: 220 10% 92%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 65%;
+
+    --accent: 160 84% 39%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 220 10% 92%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 160 84% 39%;
+
+    --chart-1: 160 84% 39%;
+    --chart-2: 220 15% 35%;
+    --chart-3: 220 15% 55%;
+    --chart-4: 220 15% 75%;
+    --chart-5: 160 60% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-bold tracking-tight;
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl lg:text-5xl;
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl;
+  }
+
+  h4 {
+    @apply text-xl md:text-2xl;
+  }
+}
+
+@layer components {
+
+  /* Professional Gradients - Minimal */
+  .gradient-primary {
+    @apply bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900;
+  }
+
+  .gradient-accent {
+    @apply bg-gradient-to-br from-emerald-600 to-emerald-700;
+  }
+
+  .gradient-hero {
+    @apply bg-gradient-to-br from-slate-50 via-gray-50 to-slate-100;
+  }
+
+  .gradient-card {
+    @apply bg-gradient-to-br from-white to-slate-50;
+  }
+
+  /* Dark Professional Backgrounds */
+  .bg-dark {
+    @apply bg-slate-900;
+  }
+
+  .bg-dark-card {
+    @apply bg-slate-800;
+  }
+
+  /* Minimal Glassmorphism */
+  .glass-effect {
+    @apply bg-white/95 backdrop-blur-sm border border-slate-200 shadow-sm;
+  }
+
+  .glass-dark {
+    @apply bg-slate-900/95 backdrop-blur-sm border border-slate-700 shadow-lg;
+  }
+
+  /* Subtle Card Effect */
+  .floating-card {
+    @apply transform transition-all duration-200 hover:-translate-y-1 hover:shadow-md;
+  }
+
+  /* Professional Border */
+  .border-professional {
+    @apply border-l-4 border-emerald-600;
+  }
+
+  /* Minimal Animations */
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .animate-slide-in-left {
+    animation: slideInLeft 0.3s ease-out;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.3s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out;
+  }
+}
+
+/* Keyframe Animations - Subtle */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Professional Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-400 rounded;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-500;
+}
+
+/* Professional Focus States */
+*:focus-visible {
+  @apply outline-none ring-2 ring-emerald-600 ring-offset-2;
+}
+
+/* Professional Selection */
+::selection {
+  @apply bg-emerald-600 text-white;
+}
+
+/* Professional Table Styles */
+table {
+  @apply w-full border-collapse;
+}
+
+th {
+  @apply bg-slate-100 text-left px-4 py-3 font-semibold text-slate-700 border-b-2 border-slate-300;
+}
+
+td {
+  @apply px-4 py-3 border-b border-slate-200;
+}
+
+tr:hover {
+  @apply bg-slate-50;
+}
+
+/* Professional Form Elements */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+  @apply border-slate-300 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600;
+}
+
+/* Professional Buttons */
+.btn-primary {
+  @apply bg-emerald-600 text-white hover:bg-emerald-700 font-medium px-4 py-2 rounded transition-colors;
+}
+
+.btn-secondary {
+  @apply bg-slate-200 text-slate-900 hover:bg-slate-300 font-medium px-4 py-2 rounded transition-colors;
+}
+
+.btn-outline {
+  @apply border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white font-medium px-4 py-2 rounded transition-colors;
+}
